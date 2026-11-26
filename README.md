@@ -1,90 +1,98 @@
 # 🏴‍☠️ Ten Frame Treasure
 
-**An adaptive number bonds game for K–2, built on phase-based small-group instruction.**
+**A math game that does what I do in small-group intervention: find where each child is, practice what they need, and tell the teacher why they're struggling.**
 
 ▶️ **Play it:** https://gennac112.github.io/ten-frame-treasure/
-
-Children sail from island to island with Maya and Leo, finding the missing number in stories like
-*"Maya has 6 coins. Leo gives her some more. Now she has 10. How many did Leo give her?"*
-The game places each child, adapts to them as they play, and gives the teacher a report they can act on.
+*(Try the "For grown-ups 📊" report after a few problems.)*
 
 ---
 
-## The learning design
+## The problem I kept seeing
 
-### Phases change by *which number is unknown*, not by how big the numbers are
+Most math practice apps tell a teacher **that** a child got something wrong. Very few tell the teacher **why**.
 
-| Phase | Problem | Model |
+A child who answers 16 to *"6 + ? = 10"* isn't guessing. They added every number they could see before picturing the story. A teacher who knows that can fix it in two minutes. A teacher who only sees "incorrect" can't.
+
+Many tools also put every child on the same path, at the same pace. In my classroom, that's never how learning works.
+
+## My framework
+
+I'm a math teacher, and I wrote phase-based planning guides for my school's small-group intervention. They grew into a schoolwide initiative. The key idea:
+
+> **Children move through phases based on *which number is unknown*, not on how big the numbers are.**
+
+| Phase | What the child solves | What they see |
 |---|---|---|
-| Pre-Phase: Ready to Learn | 6 + 4 = ? (result unknown) | Concrete: coins in a ten frame |
-| Phase 1: Beginning | 6 + ? = 10 (change unknown) | Concrete |
-| Phase 2: Developing | ? + 4 = 10 (start unknown) | Pictorial: bar model |
-| Phase 3: Working Toward Mastery | any unknown, to 20 | Abstract: equation only |
-| Mastery | addition and subtraction, any unknown | Abstract |
+| Pre-Phase: Ready to Learn | 6 + 4 = ? | Coins in a ten frame (concrete) |
+| Phase 1: Beginning | 6 + ? = 10 | Coins in a ten frame (concrete) |
+| Phase 2: Developing | ? + 4 = 10 | A bar model drawing (pictorial) |
+| Phase 3: Working Toward Mastery | Any missing number, up to 20 | The equation alone (abstract) |
+| Mastery | Addition and subtraction, any missing number | The equation alone (abstract) |
 
-The structure comes from the phase planning guides I wrote for my school's math intervention work.
-Supports fade from **concrete → representational → abstract** as the child grows.
+The supports fade as the child grows: from objects to pictures to numbers.
 
-### How it adapts
+## What the game does
 
-- **Placement check.** 8 problems, 2 per phase. The child starts in the first phase where they miss a problem.
-- **Show What You Know.** Every 5 practice problems end in a 3-question check with no hints.
-  **Two clean checks in a row move the child up a phase**; two rough checks step them back to rebuild.
-- **Weak facts come back.** Each number bond (3 + 7, 4 + 6…) is tracked separately, and the ones a child
-  misses are asked more often.
-- **Every wrong answer is a diagnosis.** Each wrong answer choice is built from a real misconception,
-  so a wrong pick tells the teacher *why*:
+It follows the same steps I take with a small group:
+
+1. **Finds where the child starts.** An 8-question placement check (two per phase) puts each child in the first phase where they slip.
+2. **Practices what they need.** It keeps track of every number pair (3 + 7, 4 + 6…). The ones a child misses come back more often.
+3. **Notices *why* a child is wrong.** Every wrong answer choice is built from a real misconception, so each wrong pick tells the teacher something:
 
 | What you see | What's going on | Quick fix |
 |---|---|---|
-| 6 + ? = 10 → picks 16 | Adds every number before picturing the story | Retell the story with no numbers first |
-| Picks a number already in the problem | Not yet sure which number is unknown | Point to each number and say what it means |
-| Off by one | Counting slip | Touch and count each box |
-| Adds when the story separates | Choosing the operation from a guess or key word | Act it out: bigger or smaller? |
+| 6 + ? = 10 → answers 16 | Adding every number before picturing the story | Retell the story with no numbers first |
+| Picks a number already in the problem | Not yet sure which number is missing | Point to each number and say what it means |
+| Off by one | A counting slip | Touch and count each box |
+| Adds when the story takes away | Choosing the operation by guessing | Act it out: is the pile getting bigger or smaller? |
 
-### For the teacher
+4. **Moves them up when they're ready.** After every 5 practice problems there's a short "Show What You Know" check. **Two clean checks in a row, and the child sails to the next island.** Two tough checks in a row, and they step back to rebuild.
+5. **Explains itself to the teacher.** The grown-ups' report shows:
+   - where the child is and what to look for
+   - which number facts are solid
+   - which misconceptions keep appearing, with a quick fix for each
+   - every phase change **and the reason for it**
+   - teacher overrides, because the teacher always knows the child best
 
-A **grown-ups' report** shows:
-- the current phase, with its goal and look-fors
-- a mastery grid for every number bond to 10 and 20
-- the misconceptions seen, each with a quick fix
-- every phase change and why it happened
-- teacher overrides
+## Built for every child
 
-### Accessibility
+- **A read-aloud button**, so reading level never gets in the way of the math.
+- **The same two characters, Maya and Leo, in every problem.** That supports English language learners: only the numbers and the situation change.
+- **Mistakes are gentle.** A wrong answer gets a hint and another try, never a penalty screen.
+- **Works with a keyboard and screen readers**, and respects reduced-motion settings.
+- **No accounts, and no student data leaves the device.** Progress is saved only in the browser.
 
-- Read-aloud button, so reading level doesn't get in the way of the math
-- Full keyboard play
-- Screen-reader announcements
-- Respects reduced-motion settings
-- Never uses color alone to show status
+## What I learned building it
 
----
+**A tool is only as good as what it tells the teacher.** The most important part of the game isn't the coins or the islands. It's the report that turns a wrong answer into a next step.
 
-## How the code is organized
+**Teachers need to see the reasoning.** Every time the game moves a child, it writes down why. If a tool makes decisions about children, teachers deserve to know how it made them.
 
-Plain HTML, CSS and JavaScript. No frameworks and no build step.
-
-| File | Job |
-|---|---|
-| `phases.js` | The curriculum, written as **data**: phases, models, misconceptions. Change the teaching without touching the logic. |
-| `engine.js` | The adaptive "brain": placement, problem choice, mastery tracking, phase moves. It never touches the screen. |
-| `game.js` | Everything the child sees and clicks. |
-| `dashboard.js` | The grown-ups' report. |
-| `style.css` | The look. Colors are set in one place at the top. |
-
-Progress is saved in the browser with `localStorage`, so no account or server is needed and no student data leaves the device.
-
-## Run it yourself
-
-Download the files and open `index.html` in any browser.
+**You don't need to be a programmer to build something real.** I started with zero coding experience. I designed the framework, the phases and the misconceptions, and I built the game with AI as my coding collaborator. That taught me how these tools actually work, which helps me talk honestly with teachers who are unsure about them.
 
 ## What's next
 
-- Profiles for a whole class, with a class-level report
-- More strands built on the same phase engine (place value, skip counting)
-- Testing with real students, like the Beta Tester Reports from my Logic Lab
+- Testing it with real students, and changing it based on what they show me
+- Class profiles, so a teacher sees the whole group at a glance
+- New math topics on the same phase framework
 
 ---
 
-Designed and built by Genevieve Campuzano Garrido, a math teacher and curriculum designer.
+*Designed by Genevieve Campuzano Garrido, math teacher and curriculum designer. Built with AI as a coding collaborator.*
+
+<details>
+<summary>For the technically curious: how it's built</summary>
+
+Plain HTML, CSS and JavaScript. No frameworks and no server.
+
+| File | What it does |
+|---|---|
+| `phases.js` | The curriculum, written as data: phases, models, misconceptions |
+| `engine.js` | The adaptive logic: placement, choosing problems, tracking mastery, moving between phases |
+| `game.js` | What the child sees and clicks |
+| `dashboard.js` | The grown-ups' report |
+| `style.css` | Colors and layout |
+
+To run it yourself, download the files and open `index.html` in a browser.
+
+</details>
