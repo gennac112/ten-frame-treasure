@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ten Frame Treasure – an adaptive number bonds game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!--
+    Four screens; only one shows at a time (game.js toggles the "hidden" class).
+      start → game (placement / practice / check) → result → game ...
+      dashboard = the grown-ups' report
+  -->
+
+  <!-- 1. START -->
+  <section id="start-screen" class="screen">
+    <h1>🏴‍☠️ Ten Frame Treasure</h1>
+    <p class="subtitle">Sail the islands with Maya and Leo<br>and find the missing numbers!</p>
+    <div class="level-buttons">
+      <button id="btn-continue" class="big-btn hidden">Continue</button>
+      <button id="btn-new" class="big-btn">Start my voyage</button>
+    </div>
+    <button id="btn-grownups" class="link-btn">For grown-ups 📊</button>
+  </section>
+
+  <!-- 2. GAME -->
+  <section id="game-screen" class="screen hidden">
+    <nav id="map" class="map" aria-label="Voyage map"></nav>
+    <header class="hud">
+      <span id="mode-label"></span>
+      <span id="progress" class="progress"></span>
+    </header>
+
+    <div class="prompt-row">
+      <p id="prompt" class="prompt"></p>
+      <button id="btn-speak" class="icon-btn" aria-label="Read it to me">🔊</button>
+    </div>
+
+    <div id="visual" class="visual" aria-hidden="true"></div>
+    <p id="equation" class="equation"></p>
+    <div id="choices" class="choices"></div>
+    <button id="btn-hint" class="link-btn hidden">🧭 Show me a picture</button>
+    <p id="feedback" class="feedback" aria-live="polite"></p>
+  </section>
+
+  <!-- 3. BETWEEN ROUNDS -->
+  <section id="result-screen" class="screen hidden">
+    <h1 id="result-title"></h1>
+    <p id="result-text" class="subtitle"></p>
+    <div class="level-buttons">
+      <button id="btn-next" class="big-btn">Keep sailing ⛵</button>
+      <button id="btn-home" class="big-btn secondary">Home</button>
+    </div>
+  </section>
+
+  <!-- 4. GROWN-UPS' REPORT -->
+  <section id="dashboard-screen" class="screen wide hidden">
+    <div class="dash-header">
+      <h1>📊 Grown-ups' report</h1>
+      <button id="btn-dash-close" class="big-btn secondary">Back</button>
+    </div>
+    <div id="dashboard-body"></div>
+  </section>
+
+  <!-- Order matters: data first, then the brain, then the screens -->
+  <script src="phases.js"></script>
+  <script src="engine.js"></script>
+  <script src="dashboard.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
